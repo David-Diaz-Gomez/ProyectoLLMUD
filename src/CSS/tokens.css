@@ -1,0 +1,49 @@
+/* Tipografía: Poppins vía Google Fonts (ver <link> en index.html), pesos
+   300/400/600/700 e itálica — sustituye a los .ttf locales del proyecto
+   original para no depender de archivos de fuente propios del cliente. */
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0d0d16;
+
+  /* --- Design tokens (responsive scales) ---
+     Paleta institucional Universidad Distrital: rojo y amarillo
+     (ver udistrital.edu.co/nuestra-universidad/quienes-somos/simbolos) */
+  --color-primary: #C1272D;
+  --color-primary-border: rgba(193, 39, 45, 0.288);
+  --color-card-bg: #f4b4004d;
+  --color-chat-bg: #fffdfd73;
+  --color-user-bubble: rgba(244, 180, 0, 0.25);
+  --color-ia-bubble: rgba(130, 190, 255, 0.22);
+
+  /* --- Tema oscuro de fondo + acentos para las pantallas "shell"
+     (bienvenida, modal, tutorial): mismo rojo/amarillo institucional,
+     pero sobre superficies de vidrio oscuras en vez de blancas. --- */
+  --color-accent: #F4B400;
+  --color-bg-deep: #0d0d16;
+  --color-glass-surface: rgba(255, 255, 255, 0.06);
+  --color-glass-border: rgba(255, 255, 255, 0.16);
+  --gradient-brand: linear-gradient(135deg, #C1272D 0%, #7a1217 100%);
+
+  --radius-card: clamp(20px, 6vw, 48px);
+  --radius-bubble: clamp(12px, 3vw, 24px);
+
+  --fs-base: clamp(14px, 4vw, 18px);
+  --fs-heading: clamp(1.4rem, 5vw, 2.2rem);
+  --fs-message: clamp(0.95rem, 2.2vw, 1.15rem);
+
+  --control-size: clamp(48px, 14vw, 64px);
+
+  --app-max-width: 480px;
+  --content-gap: clamp(0.5rem, 2vw, 1rem);
+}

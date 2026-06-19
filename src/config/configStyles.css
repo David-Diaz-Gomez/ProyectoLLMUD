@@ -1,0 +1,806 @@
+/* =========================================================================
+   configStyles.css — estilos para la página /config.html
+   ========================================================================= */
+
+:root {
+  --cfg-bg: #0f1115;
+  --cfg-surface: #181b22;
+  --cfg-surface-2: #1f232c;
+  --cfg-border: #2a2f3a;
+  --cfg-border-strong: #3a4150;
+  --cfg-text: #e6e8ee;
+  --cfg-text-dim: #9aa3b2;
+  --cfg-accent: #50fa7b;
+  --cfg-accent-dim: #2f9e4a;
+  --cfg-danger: #ff5555;
+  --cfg-warn: #ffb86c;
+  --cfg-info: #8be9fd;
+  --cfg-radius: 10px;
+  --cfg-mono: 'Consolas', 'Menlo', 'Monaco', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--cfg-bg);
+  color: var(--cfg-text);
+  /* Base 16px en vez de 14px: mejor legibilidad en kioskos 1080x1920.
+     El resto de tamaños usa rem, así escalan proporcionalmente. */
+  font-size: 16px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  /* Evitar scroll elástico en kioskos */
+  overscroll-behavior: none;
+}
+
+.cfg-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 120px;
+}
+
+/* ---- Header ----------------------------------------------------------- */
+
+.cfg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--cfg-border);
+  margin-bottom: 24px;
+}
+
+.cfg-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.cfg-subtitle {
+  color: var(--cfg-text-dim);
+  font-size: 15px;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.cfg-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cfg-back-link {
+  color: var(--cfg-info);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--cfg-border-strong);
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.cfg-back-link:hover { background: var(--cfg-surface-2); }
+
+/* ---- Health badge ----------------------------------------------------- */
+
+.cfg-health {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid var(--cfg-border-strong);
+  background: var(--cfg-surface-2);
+}
+
+.cfg-health-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cfg-text-dim);
+  box-shadow: 0 0 0 0 transparent;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.cfg-health.is-ok  .cfg-health-dot {
+  background: var(--cfg-accent);
+  box-shadow: 0 0 0 3px rgba(80, 250, 123, 0.18);
+}
+.cfg-health.is-bad .cfg-health-dot {
+  background: var(--cfg-danger);
+  box-shadow: 0 0 0 3px rgba(255, 85, 85, 0.18);
+}
+.cfg-health.is-ok  { color: var(--cfg-accent); }
+.cfg-health.is-bad { color: var(--cfg-danger); }
+
+/* ---- Source banner ---------------------------------------------------- */
+
+.cfg-source-banner {
+  padding: 14px 18px;
+  border-radius: var(--cfg-radius);
+  font-size: 15px;
+  margin-bottom: 24px;
+  border: 1px solid var(--cfg-border-strong);
+  background: var(--cfg-surface);
+  line-height: 1.5;
+}
+.cfg-source-banner.is-server  { border-color: var(--cfg-accent-dim); }
+.cfg-source-banner.is-fallback { border-color: var(--cfg-warn); color: var(--cfg-warn); }
+
+/* ---- Form grid -------------------------------------------------------- */
+
+.cfg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ---- Section dividers ------------------------------------------------- */
+
+.cfg-section {
+  margin-bottom: 28px;
+}
+
+.cfg-section-header {
+  margin-bottom: 14px;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--cfg-border);
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+/* ---- Collapsible section button --------------------------------------- */
+
+.cfg-section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 22px;
+  min-height: 72px;            /* touch target para kiosko */
+  background: var(--cfg-surface);
+  border: 1px solid var(--cfg-border);
+  border-radius: var(--cfg-radius);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  margin-bottom: 14px;
+}
+.cfg-section-toggle:hover {
+  background: var(--cfg-surface-2);
+  border-color: var(--cfg-border-strong);
+}
+.cfg-section-toggle:focus-visible {
+  outline: 2px solid var(--cfg-accent);
+  outline-offset: 2px;
+}
+
+.cfg-section.is-collapsed .cfg-section-toggle {
+  margin-bottom: 16px;
+}
+
+.cfg-section-chevron {
+  flex: 0 0 auto;
+  font-size: 20px;
+  color: var(--cfg-text-dim);
+  transition: transform 0.2s ease;
+  display: inline-block;
+  width: 20px;
+  text-align: center;
+}
+.cfg-section-toggle[aria-expanded="true"] .cfg-section-chevron {
+  transform: rotate(90deg);
+  color: var(--cfg-text);
+}
+
+.cfg-section-titles {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cfg-section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--cfg-text);
+  line-height: 1.3;
+}
+
+.cfg-section-subtitle {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: var(--cfg-text-dim);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.cfg-section-count {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cfg-text-dim);
+  background: var(--cfg-surface-2);
+  border: 1px solid var(--cfg-border-strong);
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* Tintado sutil para distinguir secciones a primera vista */
+.cfg-section--params        .cfg-section-title { color: var(--cfg-info); }
+.cfg-section--params-fixed  .cfg-section-title { color: var(--cfg-text-dim); }
+.cfg-section--personality   .cfg-section-title { color: var(--cfg-warn); }
+
+/* ---- Section body (collapsible) --------------------------------------- */
+
+.cfg-section-body {
+  overflow: hidden;
+}
+
+.cfg-card {
+  background: var(--cfg-surface);
+  border: 1px solid var(--cfg-border);
+  border-radius: var(--cfg-radius);
+  padding: 20px 22px;
+  transition: border-color 0.15s;
+}
+.cfg-card.is-dirty {
+  border-color: var(--cfg-warn);
+  box-shadow: 0 0 0 1px rgba(255, 184, 108, 0.18) inset;
+}
+.cfg-card.is-error {
+  border-color: var(--cfg-danger);
+}
+.cfg-card.is-locked {
+  opacity: 0.78;
+  background: var(--cfg-surface);
+}
+.cfg-card.is-locked .cfg-input,
+.cfg-card.is-locked .cfg-textarea {
+  background: rgba(15, 17, 21, 0.4);
+  color: var(--cfg-text-dim);
+  cursor: not-allowed;
+}
+.cfg-card.is-locked .cfg-checkbox {
+  cursor: not-allowed;
+  color: var(--cfg-text-dim);
+}
+.cfg-card.is-locked .cfg-tooltip-icon {
+  background: rgba(139, 233, 253, 0.1);
+  color: var(--cfg-info);
+  border-color: rgba(139, 233, 253, 0.3);
+}
+
+.cfg-card-full {
+  grid-column: 1 / -1;
+}
+
+.cfg-field-label {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--cfg-text);
+  line-height: 1.3;
+}
+.cfg-field-label-text {
+  flex: 0 0 auto;
+}
+.cfg-field-key {
+  font-family: var(--cfg-mono);
+  font-size: 12.5px;
+  color: var(--cfg-text-dim);
+  margin-left: 10px;
+  font-weight: 400;
+  flex: 0 0 auto;
+}
+
+/* ---- Lock badge ------------------------------------------------------- */
+
+.cfg-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  background: rgba(139, 233, 253, 0.12);
+  color: var(--cfg-info);
+  border: 1px solid rgba(139, 233, 253, 0.35);
+  cursor: help;
+  flex: 0 0 auto;
+}
+
+.cfg-lock-note {
+  margin-top: 10px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--cfg-text-dim);
+  background: rgba(139, 233, 253, 0.06);
+  border-left: 2px solid var(--cfg-info);
+  border-radius: 0 4px 4px 0;
+  line-height: 1.4;
+}
+.cfg-field-helper {
+  font-size: 14px;
+  color: var(--cfg-text-dim);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.cfg-input,
+.cfg-textarea,
+.cfg-select {
+  width: 100%;
+  background: var(--cfg-surface-2);
+  border: 1px solid var(--cfg-border-strong);
+  border-radius: 8px;
+  color: var(--cfg-text);
+  padding: 14px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  min-height: 52px;            /* touch target */
+  transition: border-color 0.15s;
+}
+.cfg-input:focus,
+.cfg-textarea:focus,
+.cfg-select:focus {
+  outline: none;
+  border-color: var(--cfg-accent);
+  box-shadow: 0 0 0 2px rgba(80, 250, 123, 0.25);
+}
+.cfg-textarea {
+  font-family: var(--cfg-mono);
+  font-size: 15px;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 240px;
+}
+
+.cfg-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 8px 4px;
+}
+.cfg-checkbox input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--cfg-accent);
+  cursor: pointer;
+}
+
+.cfg-error-msg {
+  color: var(--cfg-danger);
+  font-size: 14px;
+  margin-top: 8px;
+  min-height: 20px;
+  font-weight: 500;
+}
+
+.cfg-current-value {
+  font-family: var(--cfg-mono);
+  font-size: 13px;
+  color: var(--cfg-text-dim);
+  margin-top: 10px;
+  word-break: break-word;
+  line-height: 1.5;
+}
+.cfg-current-value strong { color: var(--cfg-warn); font-weight: 600; }
+
+/* ---- Tooltip ---------------------------------------------------------- */
+
+.cfg-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+  outline: none;
+  flex: 0 0 auto;
+  cursor: help;
+}
+
+.cfg-tooltip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cfg-surface-2);
+  border: 1.5px solid var(--cfg-border-strong);
+  color: var(--cfg-text-dim);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 700;
+  font-family: 'Times New Roman', serif;
+  cursor: help;
+  user-select: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+}
+.cfg-tooltip:active .cfg-tooltip-icon { transform: scale(0.92); }
+.cfg-tooltip:hover .cfg-tooltip-icon,
+.cfg-tooltip:focus .cfg-tooltip-icon,
+.cfg-tooltip.is-open .cfg-tooltip-icon {
+  background: var(--cfg-info);
+  color: #0f1115;
+  border-color: var(--cfg-info);
+}
+
+.cfg-tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  width: 380px;
+  max-width: min(380px, 90vw);
+  background: #0a0c10;
+  color: var(--cfg-text);
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+  z-index: 50;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--cfg-border-strong);
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Estado abierto (controlado por JS en tap) */
+.cfg-tooltip.is-open .cfg-tooltip-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+/* Si la burbuja está en la columna izquierda, anclar a la izquierda del icono */
+.cfg-card:not(.cfg-card-full) .cfg-tooltip-bubble {
+  /* Para las cards de la izquierda (params), abrir hacia la derecha */
+  left: 0;
+  transform: translateX(0) translateY(4px);
+}
+.cfg-card:not(.cfg-card-full) .cfg-tooltip:hover .cfg-tooltip-bubble,
+.cfg-card:not(.cfg-card-full) .cfg-tooltip:focus .cfg-tooltip-bubble {
+  transform: translateX(0) translateY(0);
+}
+
+/* Flechita del tooltip */
+.cfg-tooltip-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #0a0c10;
+}
+/* Re-anchor flecha para cards no-full */
+.cfg-card:not(.cfg-card-full) .cfg-tooltip-bubble::after {
+  left: 8px;
+  transform: translateX(0);
+}
+
+.cfg-tooltip:hover .cfg-tooltip-bubble,
+.cfg-tooltip:focus .cfg-tooltip-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* En mobile, tooltip full-width debajo del campo */
+@media (max-width: 760px) {
+  .cfg-tooltip-bubble {
+    width: min(280px, calc(100vw - 40px));
+    left: 0;
+    transform: translateX(0) translateY(4px);
+  }
+  .cfg-card:not(.cfg-card-full) .cfg-tooltip-bubble::after {
+    left: 8px;
+    transform: translateX(0);
+  }
+  .cfg-tooltip:hover .cfg-tooltip-bubble,
+  .cfg-tooltip:focus .cfg-tooltip-bubble {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+/* =========================================================================
+   Responsive: vertical / portrait / pantallas angostas
+   Breakpoints:
+     - <= 900px  → layout compacto (tablet portrait, ventanas chicas)
+     - portrait  → ajustes adicionales para vertical
+   ========================================================================= */
+
+/* ---- Compacto (≤ 900px) ----------------------------------------------- */
+
+@media (max-width: 900px) {
+  .cfg-shell {
+    padding: 20px 14px 80px;
+  }
+
+  /* Header: stack vertical */
+  .cfg-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .cfg-title { font-size: 20px; }
+  .cfg-subtitle { font-size: 12.5px; }
+
+  .cfg-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cfg-back-link { font-size: 13px; padding: 5px 9px; }
+  .cfg-health { font-size: 11px; padding: 5px 10px; }
+
+  /* Grid → 1 columna */
+  .cfg-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  /* Cards menos padding */
+  .cfg-card { padding: 14px 14px; }
+
+  /* Section toggle: títulos stacked, count abajo */
+  .cfg-section-toggle {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .cfg-section-titles { flex: 1 1 auto; min-width: 0; }
+  .cfg-section-title { font-size: 13px; }
+  .cfg-section-subtitle { font-size: 11.5px; }
+  .cfg-section-count {
+    order: 99;
+    align-self: flex-start;
+    font-size: 10.5px;
+    padding: 2px 8px;
+  }
+
+  /* Action bar: stack vertical, no sticky (el scroll es natural) */
+  .cfg-actions {
+    position: static;
+    flex-direction: column-reverse;
+    gap: 8px;
+    margin: 24px -14px -20px;
+    padding: 14px;
+    background: var(--cfg-surface);
+    border-top: 1px solid var(--cfg-border);
+    backdrop-filter: none;
+  }
+  .cfg-actions .cfg-btn { width: 100%; }
+
+  /* Source banner: más chico */
+  .cfg-source-banner { font-size: 12.5px; padding: 10px 14px; }
+
+  /* Toast: ancho completo con margen */
+  .cfg-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 20px;
+    text-align: center;
+  }
+
+  /* Section margin inferior */
+  .cfg-section { margin-bottom: 22px; }
+
+  /* Longtext (system prompt) menos alto por defecto en mobile */
+  .cfg-textarea { min-height: 160px; }
+}
+
+/* ---- Portrait (vertical) --------------------------------------------- */
+
+@media (orientation: portrait) {
+  /* Forzar 1 columna incluso en pantallas anchas verticales (ej. monitor rotado) */
+  .cfg-grid { grid-template-columns: 1fr; }
+
+  /* Header más compacto en vertical */
+  .cfg-shell { max-width: 720px; }
+
+  /* Action bar: stack vertical siempre en portrait */
+  .cfg-actions {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  .cfg-actions .cfg-btn { width: 100%; }
+
+  /* Cards un poco más espaciosas pero full-width */
+  .cfg-card { padding: 16px 18px; }
+}
+
+/* ---- Muy angosto (≤ 480px, phones en vertical) ---------------------- */
+
+@media (max-width: 480px) {
+  .cfg-shell { padding: 14px 10px 80px; }
+
+  .cfg-title { font-size: 18px; }
+  .cfg-subtitle { font-size: 12px; }
+
+  .cfg-section-toggle { padding: 10px; gap: 6px; }
+  .cfg-section-title { font-size: 12.5px; }
+  .cfg-section-subtitle { font-size: 11px; }
+
+  .cfg-card { padding: 12px 12px; }
+  .cfg-field-label { font-size: 12.5px; }
+  .cfg-input, .cfg-textarea, .cfg-select { font-size: 13.5px; padding: 7px 9px; }
+  .cfg-textarea { min-height: 140px; }
+
+  .cfg-lock-badge { font-size: 9.5px; padding: 2px 6px; }
+  .cfg-lock-note { font-size: 11px; padding: 5px 8px; }
+
+  .cfg-btn { font-size: 13px; padding: 9px 14px; }
+
+  .cfg-diff { padding: 12px 14px; }
+  .cfg-diff h3 { font-size: 12.5px; }
+  .cfg-diff li { font-size: 12px; }
+
+  .cfg-tooltip-icon { width: 14px; height: 14px; font-size: 10px; }
+  .cfg-tooltip-bubble {
+    width: calc(100vw - 30px);
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+}
+
+/* ---- Diff summary ----------------------------------------------------- */
+
+.cfg-diff {
+  background: var(--cfg-surface);
+  border: 1px solid var(--cfg-warn);
+  border-radius: var(--cfg-radius);
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+.cfg-diff h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: var(--cfg-warn);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+.cfg-diff ul { margin: 0; padding-left: 22px; }
+.cfg-diff li {
+  font-size: 14.5px;
+  margin: 6px 0;
+  font-family: var(--cfg-mono);
+  line-height: 1.5;
+}
+.cfg-diff .from { color: var(--cfg-danger); text-decoration: line-through; opacity: 0.8; }
+.cfg-diff .to   { color: var(--cfg-accent); }
+
+/* ---- Action bar ------------------------------------------------------- */
+
+.cfg-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 14px 18px;
+  background: rgba(15, 17, 21, 0.92);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--cfg-border);
+  margin: 28px -24px -32px;
+}
+
+.cfg-btn {
+  padding: 16px 26px;
+  border-radius: 10px;
+  border: 1.5px solid var(--cfg-border-strong);
+  background: var(--cfg-surface-2);
+  color: var(--cfg-text);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 56px;            /* touch target */
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+}
+.cfg-btn:hover { background: var(--cfg-border); }
+.cfg-btn:active { transform: translateY(1px); }
+.cfg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.cfg-btn-primary {
+  background: var(--cfg-accent);
+  color: #0f1115;
+  border-color: var(--cfg-accent);
+}
+.cfg-btn-primary:hover { background: #6cff95; }
+.cfg-btn-primary:disabled { background: var(--cfg-accent-dim); color: rgba(15,17,21,0.5); }
+
+.cfg-btn-danger {
+  border-color: var(--cfg-danger);
+  color: var(--cfg-danger);
+}
+.cfg-btn-danger:hover { background: rgba(255, 85, 85, 0.12); }
+
+/* ---- Toast / status --------------------------------------------------- */
+
+.cfg-toast {
+  position: fixed;
+  bottom: 100px;
+  right: 28px;
+  padding: 16px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+  z-index: 100;
+  max-width: 360px;
+}
+.cfg-toast.is-visible { opacity: 1; transform: translateY(0); }
+.cfg-toast.is-ok   { background: var(--cfg-accent); color: #0f1115; }
+.cfg-toast.is-err  { background: var(--cfg-danger); color: #fff; }
+
+.cfg-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cfg-toast-msg { flex: 1 1 auto; }
+.cfg-toast-btn {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #fff;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 40px;
+  pointer-events: auto;
+  transition: background 0.15s;
+}
+.cfg-toast-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.cfg-toast-btn:active { transform: translateY(1px); }
+
+/* ---- Loading ---------------------------------------------------------- */
+
+.cfg-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 0;
+  color: var(--cfg-text-dim);
+  font-size: 18px;
+}

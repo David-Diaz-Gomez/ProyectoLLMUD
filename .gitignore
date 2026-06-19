@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+/Python/build
+Python/Ejecutable.spec
+/vosk-model-small-es-0.42
+/Python/vosk-model-small-es-0.42
+model.zip
+/Python/__pycache__
+/LLM/Qwen3.5-4B
+/LLM/nomic
+
+# Binarios de llama.cpp (cientos de MB, runtime descargable, no es código
+# fuente). Quedan en disco para correr local pero no se versionan.
+/LLM/*.dll
+/LLM/*.exe
+/LLM/*.bat
+!/LLM/Qwen3.5-4B.bat
+!/LLM/nomic.bat
+
+# Herramientas de IA / notas internas — no son parte del proyecto público.
+.claude/
+PORTFOLIO_REBUILD_GUIDE.md
+
+# Datos reales de personas que probaron el formulario (nombre/email) — nunca
+# se sube, ver Python/process_utils.py (lo escribe stt_server.py).
+src/Json/usuarios.json

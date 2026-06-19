@@ -1,0 +1,185 @@
+.cajaD {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  line-height: 1;
+  height: auto;
+  flex-shrink: 0;
+  border: 1.9px solid var(--color-primary-border);
+  background: var(--color-card-bg);
+  backdrop-filter: blur(20px);
+  border-top-left-radius: var(--radius-card);
+  border-top-right-radius: 0;
+  border-bottom-left-radius: var(--radius-card);
+  border-bottom-right-radius: var(--radius-card);
+  -webkit-backdrop-filter: blur(2px);
+  box-sizing: border-box;
+  box-shadow: 0 0 0 1px rgba(193, 39, 45, 0.18), 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.cajaD h2 {
+  font-family: "Poppins";
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: var(--fs-heading);
+  padding: 0.6em 1em;
+  text-align: center;
+  margin: 0;
+}
+
+.cajaT {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  /* Empieza compacta (basis:auto = tamaño de su contenido, con un mínimo
+     que deja espacio cómodo para el micrófono) y crece con la
+     conversación hasta el máximo — nunca se "infla" vacía ocupando toda
+     la columna desde el primer momento. */
+  flex: 0 1 auto;
+  min-height: 220px;
+  max-height: 60%;
+  border: 2.9px solid var(--color-primary-border);
+  background: var(--color-chat-bg);
+  backdrop-filter: blur(15px);
+  border-top-left-radius: var(--radius-card);
+  border-top-right-radius: 0;
+  border-bottom-left-radius: var(--radius-card);
+  border-bottom-right-radius: var(--radius-card);
+  -webkit-backdrop-filter: blur(2px);
+  padding: clamp(0.75rem, 3vw, 1.25rem) 0;
+  padding-bottom: clamp(3.5rem, 10vh, 5rem);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(193, 39, 45, 0.18), 0 16px 40px rgba(0, 0, 0, 0.35);
+  transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.line {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  position: static;
+  width: 90%;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.Text {
+  width: 90%;
+  height: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: clamp(4rem, 16vw, 6rem);
+}
+
+#messageLabel {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  max-width: 100%;
+}
+
+.messageBubble {
+  border-top-left-radius: 0;
+  border-top-right-radius: var(--radius-bubble);
+  border-bottom-left-radius: var(--radius-bubble);
+  border-bottom-right-radius: var(--radius-bubble);
+  background: var(--color-user-bubble);
+  width: 85%;
+  max-width: 90%;
+  margin: 0.5rem auto;
+  /* Centrado horizontal */
+  box-sizing: border-box;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.messageBubble p.final {
+  margin: 0;
+  padding: 1rem 0.5rem 1rem 0.5rem;
+  font-size: var(--fs-message);
+  color: #000 !important;
+  font-family: "Poppins";
+}
+
+/* Y, si vas a usar estado interino, añade también: */
+.messageBubble p.interim {
+  margin: 0;
+  padding: 1rem;
+  font-size: var(--fs-message);
+  color: #000 !important;
+  font-family: "Poppins";
+  font-style: italic;
+}
+
+/*IA*/
+.messageIA {
+  border-top-left-radius: var(--radius-bubble);
+  border-top-right-radius: 0;
+  border-bottom-left-radius: var(--radius-bubble);
+  border-bottom-right-radius: var(--radius-bubble);
+  background: var(--color-ia-bubble);
+  width: 85%;
+  max-width: 90%;
+  margin: 0.5rem auto;
+  /* Centrado horizontal */
+  box-sizing: border-box;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.messageIA p {
+  margin: 0;
+  padding: 1rem 0.5rem 1rem 0.5rem;
+  font-size: var(--fs-message);
+  color: #000 !important;
+  font-family: "Poppins", sans-serif;
+}
+
+.messageIA p.interim {
+  margin: 0;
+  padding: 1rem;
+  font-size: var(--fs-message);
+  color: #000 !important;
+  font-family: "Poppins", sans-serif;
+  font-style: italic;
+}
+
+/* Wrapper para el ícono de expandir */
+.expandWrapper {
+  position: absolute;
+  width: 100%;
+  display: none;
+  justify-content: end;
+  align-items: center;
+  gap: clamp(0.5rem, 3vw, 1rem);
+  padding-right: clamp(0.5rem, 4vw, 1.25rem);
+  bottom: clamp(0.5rem, 3vw, 1rem);
+}
+
+/* Iconos todos al mismo tamaño */
+#micIcon {
+  height: var(--control-size);
+  width: var(--control-size);
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  flex-shrink: 0;
+  position: absolute;
+  left: 50%;
+  bottom: clamp(0.5rem, 2vh, 1rem);
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+#sendBtn,
+#clearBtn {
+  width: clamp(36px, 10vw, 48px);
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}

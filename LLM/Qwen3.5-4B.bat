@@ -1,0 +1,1 @@
+llama-server.exe -m Qwen3.5-4B\Qwen3.5-4B-Q4_K_M.gguf --port 8080 -ngl 99 -c 4096 --flash-attn on -b 256 --reasoning off

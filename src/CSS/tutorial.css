@@ -1,0 +1,96 @@
+/* Tutorial: el posicionamiento/overlay/spotlight lo calcula intro.js
+   (ver src/tutorial.js) — aquí solo quedan los estilos de lo que SÍ sigue
+   siendo nuestro: ocultar el saludo durante el recorrido y el botón final
+   para cerrarlo. */
+
+/* Oculta de forma robusta "¿En qué puedo ayudarte?" durante el tutorial. */
+.tutorial-hide-caja-d {
+  display: none !important;
+}
+
+.tutorial-seguir-btn {
+  position: fixed;
+  bottom: 5%;
+  right: 5%;
+  height: clamp(40px, 5vh, 100px);
+  width: auto;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+/* El recorrido avanza solo con acciones reales (mic/enviar/respuesta), no
+   con controles propios de intro.js — el botón "✕" (skip) no tiene una
+   opción dedicada para desactivarlo (showButtons solo cubre Next/Prev/
+   Done), así que se oculta por CSS. */
+.introjs-skipbutton {
+  display: none !important;
+}
+
+/* --- Tooltip de intro.js, adaptado a la identidad visual del proyecto --- */
+.tutorial-introjs-tooltip {
+  background: rgba(20, 18, 28, 0.92) !important;
+  border: 1px solid var(--color-glass-border);
+  border-radius: 16px !important;
+  box-shadow: 0 0 0 1px rgba(193, 39, 45, 0.35), 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  min-width: 240px !important;
+  max-width: min(90vw, 360px) !important;
+}
+
+.tutorial-introjs-tooltip .introjs-tooltiptext {
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.85rem, 2.4vw, 0.95rem);
+  line-height: 1.5;
+  padding: 1rem 1.1rem;
+}
+
+.tutorial-introjs-tooltip .introjs-tooltiptext em {
+  color: var(--color-accent);
+}
+
+.tutorial-introjs-tooltip .introjs-arrow.top,
+.tutorial-introjs-tooltip .introjs-arrow.top-middle,
+.tutorial-introjs-tooltip .introjs-arrow.top-right {
+  border-bottom-color: rgba(20, 18, 28, 0.92);
+}
+
+.tutorial-introjs-tooltip .introjs-arrow.bottom,
+.tutorial-introjs-tooltip .introjs-arrow.bottom-middle,
+.tutorial-introjs-tooltip .introjs-arrow.bottom-right {
+  border-top-color: rgba(20, 18, 28, 0.92);
+}
+
+.tutorial-introjs-tooltip .introjs-arrow.left,
+.tutorial-introjs-tooltip .introjs-arrow.left-bottom {
+  border-right-color: rgba(20, 18, 28, 0.92);
+}
+
+.tutorial-introjs-tooltip .introjs-arrow.right,
+.tutorial-introjs-tooltip .introjs-arrow.right-bottom {
+  border-left-color: rgba(20, 18, 28, 0.92);
+}
+
+/* El spotlight (recorte alrededor del elemento resaltado): anillo dorado
+   en vez del azul/blanco por defecto de intro.js. */
+.introjs-helperLayer {
+  box-shadow: rgba(244, 180, 0, 0.5) 0 0 0 2px, rgba(13, 13, 22, 0.75) 0 0 0 5000px !important;
+  /* Es puramente decorativo (el "agujero" se dibuja con box-shadow, no con
+     un recorte real) — sin esto, esta capa absoluta posicionada justo
+     encima del elemento real (micIcon/sendBtn/etc) le roba el click y el
+     tutorial queda imposible de usar con las manos. */
+  pointer-events: none !important;
+}
+
+/* El overlay oscuro de fondo también queda sin captura de clics: nuestros
+   elementos reales (micIcon, sendBtn...) viven dentro de .cajaT, que tiene
+   backdrop-filter — eso crea su propio "stacking context" y atrapa el
+   z-index elevado que intro.js le da al elemento resaltado
+   (.introjs-showElement), así que ese elemento nunca logra quedar
+   realmente por encima del overlay aunque su z-index diga lo contrario.
+   El control de qué se puede tocar durante el tutorial ya lo maneja
+   lockUI()/unlockUI() en tutorial.js, así que esto es seguro. */
+.introjs-overlay {
+  pointer-events: none !important;
+}

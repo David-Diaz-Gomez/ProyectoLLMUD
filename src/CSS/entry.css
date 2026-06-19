@@ -1,0 +1,112 @@
+/* Pantalla de entrada: panel estructurado (no un gesto de arrastre) con
+   un CTA claro. Vive dentro de la columna de contenido del grid (ver
+   .app-content en base.css). */
+.entry-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(13, 13, 22, 0) 0%, rgba(13, 13, 22, 0.92) 100%);
+}
+
+.entry-panel {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2.5vw, 1.25rem);
+}
+
+.entry-eyebrow {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.7rem, 2vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.entry-title {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.entry-title-accent {
+  color: var(--color-primary);
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.25);
+}
+
+.entry-subtitle {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.9rem, 2.6vw, 1.05rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin: 0.25rem 0;
+}
+
+.entry-grid-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 14px;
+  background: var(--color-glass-surface);
+  border: 1px solid var(--color-glass-border);
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.75rem, 2.2vw, 0.85rem);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.25;
+}
+
+.entry-grid-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.entry-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(193, 39, 45, 0.25), 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: filter 0.15s ease-in-out, box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+
+.entry-cta:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 6px 18px rgba(193, 39, 45, 0.4);
+}
+
+.entry-cta:active {
+  transform: scale(0.98);
+}
+
+.entry-cta-arrow {
+  transition: transform 0.2s ease-out;
+}
+
+.entry-cta:hover .entry-cta-arrow {
+  transform: translateX(3px);
+}

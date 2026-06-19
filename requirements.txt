@@ -1,0 +1,9 @@
+flask
+flask-cors
+flask-sock
+vosk
+supertonic
+soundfile
+numpy
+onnxruntime
+requests

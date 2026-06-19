@@ -1,0 +1,145 @@
+html, body {
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Shell de layout: columna de contenido + columna del avatar 3D ---
+   Mobile-first: apiladas (avatar arriba compacto, contenido abajo). El
+   breakpoint que las convierte en 2 columnas lado a lado vive en
+   responsive.css (un solo breakpoint estructural de ANCHO, sin importar
+   orientación/dispositivo — cubre tablet, desktop y el kiosko vertical
+   1080x1920 con la misma regla). */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+}
+
+.app-content {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Las 3 "pantallas" (entrada, formulario, chat) ocupan exactamente el
+   mismo espacio dentro de .app-content; solo una está visible a la vez
+   (controlado por JS con display:none/flex, igual que antes). */
+.app-content > #entryScreen,
+.app-content > #introFormContainer,
+.app-content > #Transcripcion {
+  position: absolute;
+  inset: 0;
+}
+
+.logo {
+  position: absolute;
+  top: clamp(0.75rem, 3vh, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  height: clamp(28px, 2.75vh, 40px);
+  max-width: min(60vw, 220px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1002;
+}
+
+.logo-text {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.logo-text strong {
+  font-weight: 700;
+}
+
+.logo-text-accent {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+section {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+}
+
+section.row {
+  flex-direction: row;
+  align-items: end;
+}
+
+section.column {
+  flex-direction: column;
+  justify-content: end;
+}
+
+.bloque {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: clamp(0.75rem, 4vw, 1.5rem);
+  gap: var(--content-gap);
+}
+
+.transcription {
+  display: none;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+}
+
+/* Mantenemos oculta la transcripción entera */
+#Transcripcion {
+  display: none;
+}
+
+#new {
+  display: none;
+  /* oculto por defecto */
+  position: absolute;
+  width: 8vw;
+  bottom: 5%;
+  /* ajusta según corresponda */
+  right: 5%;
+  cursor: pointer;
+  z-index: 88;
+  /* por encima del slider */
+}
+
+.loaderStart {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-bg-deep);
+  z-index: 99999999999;
+}
+
+.loaderStart img {
+  width: clamp(80px, 20vw, 200px);
+  filter: drop-shadow(0 0 24px rgba(244, 180, 0, 0.25));
+}

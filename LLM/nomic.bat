@@ -1,0 +1,1 @@
+llama-server.exe -m nomic\nomic-embed-text-v2-moe.Q4_K_M.gguf --port 8082 --embedding -ngl 99 --flash-attn on

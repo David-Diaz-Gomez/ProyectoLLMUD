@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caldas</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="logo">
+        <span class="logo-text"><strong>IA</strong> <span class="logo-text-accent">Caldas</span></span>
+    </div>
+    <img src="nuevo.png" alt="Micrófono" id="new">
+
+    <img src="info.png" alt="Información" id="infoButton">
+
+    <div id="infoModal">
+        <div class="info-modal-content">
+            <p class="grab-text"><span>Pulsa</span><br>para hablar</p>
+            <div class="info-actions-row">
+                <div class="info-action">
+                    <div class="img">
+                        <img src="micro.gif" alt="Grabar">
+                    </div>
+                    <div class="textT">
+                        <span>Grabar</span>
+                    </div>
+                </div>
+                <div class="info-action">
+                    <div class="img">
+                        <img src="stopR.gif" alt="Escuchando">
+                    </div>
+                    <div class="textT">
+                        <span>Escuchando</span>
+                    </div>
+                </div>
+                <div class="info-action">
+                    <div class="img">
+                        <img src="cancelR.gif" alt="Cancelar">
+                    </div>
+                    <div class="textT">
+                        <span>Cancelar<br>Pregunta</span>
+                    </div>
+                </div>
+                <div class="info-action-divider"></div>
+                <div class="info-action">
+                    <div class="img1">
+                        <img src="enviar.png" alt="Enviar">
+                    </div>
+                    <div class="textT">
+                        <span>Enviar<br>pregunta</span>
+                    </div>
+                </div>
+                <div class="info-action">
+                    <div class="img1">
+                        <img src="nuevoC.png" alt="Nuevo Chat">
+                    </div>
+                    <div class="textT">
+                        <span>Nuevo<br>chat</span>
+                    </div>
+                </div>
+            </div>
+            <img id="closeModal" src="next.png" alt="Cerrar" class="info-modal-close-btn" />
+        </div>
+    </div>
+
+    <div class="app-shell" id="appShell">
+        <div class="app-content" id="appContent">
+            <div class="loaderStart" id="loaderStart">
+                <img src="spinner.gif" alt="" srcset="">
+            </div>
+
+            <section class="entry-screen" id="entryScreen">
+                <div class="entry-panel">
+                    <span class="entry-eyebrow">Asistente virtual UD</span>
+                    <h1 class="entry-title">Habla con <span class="entry-title-accent">Caldas</span></h1>
+                    <p class="entry-subtitle">
+                        Pregúntale sobre la historia, las facultades, las sedes y los símbolos
+                        de la Universidad Distrital Francisco José de Caldas.
+                    </p>
+                    <div class="entry-grid">
+                        <div class="entry-grid-item">
+                            <span class="entry-grid-icon" aria-hidden="true">🎓</span>
+                            <span>Facultades y programas</span>
+                        </div>
+                        <div class="entry-grid-item">
+                            <span class="entry-grid-icon" aria-hidden="true">📍</span>
+                            <span>Sedes en Bogotá</span>
+                        </div>
+                        <div class="entry-grid-item">
+                            <span class="entry-grid-icon" aria-hidden="true">📜</span>
+                            <span>Historia institucional</span>
+                        </div>
+                        <div class="entry-grid-item">
+                            <span class="entry-grid-icon" aria-hidden="true">✉️</span>
+                            <span>Contacto y admisiones</span>
+                        </div>
+                    </div>
+                    <button type="button" id="startChatBtn" class="entry-cta">
+                        Quiero hablar contigo
+                        <span class="entry-cta-arrow" aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </section>
+
+            <div id="introFormContainer" class="form-container" style="display: none;">
+                <div class="form-card">
+                    <h3 class="form-title">Antes de iniciar tomemos estos datos</h3>
+                    <form id="introForm">
+                        <div class="form-group">
+                            <label for="nameInput" class="form-label">Tu Nombre</label>
+                            <input type="text" class="form-input" id="nameInput" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailInput" class="form-label">Tu Correo Electrónico</label>
+                            <input type="email" class="form-input" id="emailInput" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="empresaInput" class="form-label">Nombre de la Empresa</label>
+                            <input type="text" class="form-input" id="empresaInput" required>
+                        </div>
+                        <button type="submit" class="form-button">Enviar Datos</button>
+                    </form>
+                </div>
+            </div>
+
+            <section class="transcription" id="Transcripcion">
+                <div class="bloque">
+                    <div class="cajaD">
+                        <h2 id="supDialog">
+                            Responde estas preguntas, por favor.
+                        </h2>
+                    </div>
+                    <div class="cajaT" style="display: none;">
+                        <div class="Text Respuesta" id="messageLabel">
+                        </div>
+                        <div class="line"></div>
+                        <img src="micro.gif" id="micIcon" alt="Micrófono">
+                        <div class="expandWrapper" id="envCont">
+                            <img src="enviar.png" id="sendBtn" alt="Enviar">
+                            <img src="borrar.png" id="clearBtn" alt="Borrar">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="three" id="app"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/Ollama.ts"></script>
+    <script type="module" src="/src/recorder.js"></script>
+    <script type="module" src="/src/tutorial.js"></script>
+    <script type="module" src="/src/ui.ts"></script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+/* Columna del avatar 3D dentro de .app-shell. Mobile-first: franja
+   compacta arriba; en el breakpoint ancho (responsive.css) pasa a ser la
+   columna derecha de un grid de 2 columnas, a toda la altura. */
+.three {
+  position: relative;
+  width: 100%;
+  height: 38dvh;
+  flex: 0 0 auto;
+  /* En mobile (flex column) el DOM trae el contenido antes que el avatar
+     (así el grid ancho lo coloca a la izquierda sin esfuerzo); "order"
+     lo adelanta visualmente para que el avatar quede arriba. Se resetea
+     en el breakpoint de grid (responsive.css), donde el orden de
+     columnas ya lo decide grid-auto-flow según el orden del DOM. */
+  order: -1;
+  overflow: hidden;
+}
+
+.three canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

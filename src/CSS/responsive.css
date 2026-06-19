@@ -1,0 +1,40 @@
+/* Todas las media queries del proyecto viven aquí. */
+
+/* --- Breakpoint de layout en grid: SOLO pantallas anchas Y horizontales
+   (desktop/laptop real). El kiosko vertical grande (1080x1920, portrait)
+   NO entra aquí a propósito — debe verse como móvil pero a su escala
+   (avatar arriba, contenido abajo), no como un desktop de 2 columnas.
+   Por debajo de este breakpoint (o en portrait), .app-shell queda
+   apilado — ver base.css/Three.css, que ya usa unidades relativas
+   (dvh/%) y por eso escala bien tanto en un teléfono como en un kiosko
+   grande sin necesidad de reglas aparte. */
+@media (min-width: 700px) and (orientation: landscape) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: minmax(340px, 1fr) minmax(380px, 1.15fr);
+    grid-template-rows: 100dvh;
+  }
+
+  .three {
+    height: 100%;
+    order: 0;
+  }
+
+  /* Ya no hay un avatar de fondo a pantalla completa por debajo: el
+     contenido puede usar todo el ancho de su columna en vez del límite
+     de --app-max-width pensado para flotar sobre el avatar. */
+  #Transcripcion,
+  .form-container {
+    max-width: none;
+    margin: 0;
+  }
+
+  /* Despeja el #infoButton (top:7vh + height:2.8vh), que en este
+     breakpoint sí se solapa con el borde superior de la columna de
+     contenido (en el layout apilado de móvil queda dentro de la franja
+     del avatar, no hace falta este margen ahí). */
+  .bloque {
+    padding-top: clamp(3rem, 10vh, 6rem);
+  }
+}
+
